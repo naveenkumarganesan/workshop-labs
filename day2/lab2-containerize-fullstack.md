@@ -194,6 +194,12 @@ npm-debug.log
 README.md
 ```
 
+### 1.6 npm install
+
+```bash
+docker run --rm -it -v .\backend:/app -w /app node:18-alpine sh -c "npm install"
+```
+
 ---
 
 ## Part 2: Create the Frontend (React)
