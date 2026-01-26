@@ -206,6 +206,10 @@ npx create-react-app frontend --template typescript
 # Or without TypeScript:
 # npx create-react-app frontend
 
+# Or
+# Create a React app using node:18-alpine
+docker run --rm -it -v .\frontend:/app -w /app node:18-alpine sh -c "npm install -g create-react-app && create-react-app --template typescript ."
+
 cd frontend
 ```
 
