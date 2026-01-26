@@ -551,7 +551,7 @@ cd ~/fullstack-app/backend
 docker build -t fullstack-backend:1.0 .
 
 # Verify
-docker images | grep fullstack-backend
+docker images
 ```
 
 ### 3.2 Build Frontend Image
@@ -560,32 +560,22 @@ docker images | grep fullstack-backend
 cd ~/fullstack-app/frontend
 
 # Build with API URL argument
-docker build \
-  --build-arg REACT_APP_API_URL=http://localhost:4000 \
-  -t fullstack-frontend:1.0 .
+docker build --build-arg REACT_APP_API_URL=http://localhost:4000 -t fullstack-frontend:1.0 .
 
 # Verify
-docker images | grep fullstack-frontend
+docker images
 ```
 
 ### 3.3 Run MongoDB
 
 ```bash
-docker run -d \
-  --name mongodb \
-  -p 27017:27017 \
-  -v mongodb-data:/data/db \
-  mongo:6
+docker run -d --name mongodb -p 27017:27017 -v mongodb-data:/data/db mongo:6
 ```
 
 ### 3.4 Run Backend
 
 ```bash
-docker run -d \
-  --name backend \
-  -p 4000:4000 \
-  -e MONGODB_URI=mongodb://host.docker.internal:27017/fullstack \
-  fullstack-backend:1.0
+docker run -d --name backend -p 4000:4000 -e MONGODB_URI=mongodb://host.docker.internal:27017/fullstack fullstack-backend:1.0
 
 # Check logs
 docker logs backend
@@ -594,10 +584,7 @@ docker logs backend
 ### 3.5 Run Frontend
 
 ```bash
-docker run -d \
-  --name frontend \
-  -p 3000:3000 \
-  fullstack-frontend:1.0
+docker run -d --name frontend -p 3000:3000 fullstack-frontend:1.0
 ```
 
 ### 3.6 Test the Application
